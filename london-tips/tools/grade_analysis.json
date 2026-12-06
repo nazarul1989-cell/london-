@@ -246,5 +246,45 @@
   "whites": 0,
   "temperature": 0.02,
   "tint": 0
+ },
+ "v-s13": {
+  "exposure": 0,
+  "contrast": 0,
+  "blacks": 0,
+  "whites": 0,
+  "temperature": 0,
+  "tint": 0
+ },
+ "v-s24": {
+  "exposure": 0,
+  "contrast": 0,
+  "blacks": 0,
+  "whites": 0,
+  "temperature": 0,
+  "tint": 0
+ },
+ "v-s26": {
+  "exposure": 0,
+  "contrast": 0,
+  "blacks": 0,
+  "whites": 0,
+  "temperature": 0,
+  "tint": 0
+ },
+ "v-s31": {
+  "exposure": 0,
+  "contrast": 0,
+  "blacks": 0,
+  "whites": 0,
+  "temperature": 0,
+  "tint": 0
+ },
+ "v-s33": {
+  "exposure": 0,
+  "contrast": 0,
+  "blacks": 0,
+  "whites": 0,
+  "temperature": 0,
+  "tint": 0
  }
 }
