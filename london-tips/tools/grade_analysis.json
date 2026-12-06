@@ -95,14 +95,6 @@
   "temperature": 0,
   "tint": 0
  },
- "v-s13": {
-  "exposure": 0,
-  "contrast": 0,
-  "blacks": 0,
-  "whites": 0,
-  "temperature": 0,
-  "tint": 0
- },
  "v-s14": {
   "exposure": 0,
   "contrast": 0,
@@ -183,28 +175,12 @@
   "temperature": 0,
   "tint": 0
  },
- "v-s24": {
-  "exposure": 0,
-  "contrast": 0,
-  "blacks": 0,
-  "whites": 0,
-  "temperature": 0,
-  "tint": 0
- },
  "v-s25": {
   "exposure": 0,
   "contrast": 0,
   "blacks": 0,
   "whites": 0,
   "temperature": -0.037,
-  "tint": 0
- },
- "v-s26": {
-  "exposure": 0,
-  "contrast": 0,
-  "blacks": 0,
-  "whites": 0,
-  "temperature": -0.035,
   "tint": 0
  },
  "v-s27": {
@@ -247,23 +223,7 @@
   "temperature": -0.027,
   "tint": 0
  },
- "v-s31": {
-  "exposure": 0,
-  "contrast": 0,
-  "blacks": 0,
-  "whites": 0,
-  "temperature": 0,
-  "tint": 0
- },
  "v-s32": {
-  "exposure": 0,
-  "contrast": 0,
-  "blacks": 0,
-  "whites": 0,
-  "temperature": 0,
-  "tint": 0
- },
- "v-s33": {
   "exposure": 0,
   "contrast": 0,
   "blacks": 0,

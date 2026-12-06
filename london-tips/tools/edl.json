@@ -100,11 +100,11 @@
 },
 {
 "id": "s13",
-"f": "IMG_0397.MOV",
-"in": 6.0,
+"f": "IMG_3959.MOV",
+"in": 0.3,
 "t0": 18.8,
 "t1": 20.54,
-"note": "street walk"
+"note": "street walk (replaced)"
 },
 {
 "id": "s14",
@@ -189,11 +189,11 @@
 },
 {
 "id": "s24",
-"f": "IMG_6971.MOV",
-"in": 1.0,
+"f": "IMG_3759.MOV",
+"in": 3.4,
 "t0": 36.7,
 "t1": 38.0,
-"note": "luggage travelator"
+"note": "luggage travelator (replaced)"
 },
 {
 "id": "s25",
@@ -205,11 +205,11 @@
 },
 {
 "id": "s26",
-"f": "IMG_6743.MOV",
-"in": 2.0,
+"f": "IMG_3706.MOV",
+"in": 1.3,
 "t0": 39.78,
 "t1": 42.74,
-"note": "train interior apple pay"
+"note": "train interior apple pay (replaced)"
 },
 {
 "id": "s27",
@@ -255,11 +255,11 @@
 },
 {
 "id": "s31",
-"f": "IMG_6784.MOV",
-"in": 3.0,
+"f": "IMG_3810.MOV",
+"in": 2.0,
 "t0": 52.52,
 "t1": 53.4,
-"note": "shopping"
+"note": "shopping (replaced)"
 },
 {
 "id": "s32",
@@ -271,11 +271,11 @@
 },
 {
 "id": "s33",
-"f": "IMG_7076.MOV",
-"in": 0.3,
+"f": "IMG_3744.MOV",
+"in": 1.0,
 "t0": 54.7,
 "t1": 56.6,
-"note": "Westminster bridge"
+"note": "Westminster bridge (replaced)"
 },
 {
 "id": "s34",
