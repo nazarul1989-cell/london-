@@ -1,0 +1,223 @@
+<template>
+  <style>
+    #root { position: absolute; inset: 0; font-family: 'Montserrat', sans-serif; color: #fff; }
+    .ttl::before { content: ""; position: absolute; left: 90px; right: 90px; top: -60px; bottom: -60px; z-index: -1; background: radial-gradient(ellipse at center, rgba(5,8,18,0.55) 0%, rgba(5,8,18,0.25) 50%, rgba(5,8,18,0) 72%); }
+    .ttl { position: absolute; left: 0; width: 1080px; isolation: isolate; display: flex; flex-direction: column; align-items: center; gap: 22px; text-align: center; }
+    .ttl.glass > * { }
+    .glass-card { }
+    .pill { display: inline-block; padding: 14px 34px; border-radius: 999px; font-weight: 800; font-size: 34px; letter-spacing: 0.12em; background: rgba(255,255,255,0.14); border: 2px solid rgba(255,255,255,0.35); box-shadow: 0 10px 40px rgba(0,0,0,0.35); }
+    .pill.red { background: #E63946; border-color: #ff8a92; }
+    .pill.gold { background: #FFC83D; color: #111; border-color: #ffe39b; }
+    .pill.big { font-size: 54px; padding: 18px 46px; }
+    .hook-l1, .hook-l2 { font-family: 'Archivo Black', sans-serif; font-size: 128px; line-height: 0.95; letter-spacing: -0.01em; text-shadow: 0 8px 30px rgba(0,0,0,0.6); }
+    .hook-l2 { color: #FFC83D; position: relative; }
+    .xmark { position: absolute; right: -96px; top: 6px; width: 92px; height: 92px; border-radius: 50%; background: #E63946; box-shadow: 0 6px 24px rgba(230,57,70,0.6); }
+    .xmark::before, .xmark::after { content: ""; position: absolute; left: 20px; top: 41px; width: 52px; height: 10px; border-radius: 5px; background: #fff; transform: rotate(45deg); }
+    .xmark::after { transform: rotate(-45deg); }
+    .kicker { font-weight: 700; font-size: 34px; letter-spacing: 0.3em; color: #FFC83D; text-shadow: 0 4px 16px rgba(0,0,0,0.6); }
+    .title-xl { font-family: 'Archivo Black', sans-serif; font-size: 112px; line-height: 0.98; text-shadow: 0 10px 40px rgba(0,0,0,0.55); }
+    .title-l { font-family: 'Archivo Black', sans-serif; font-size: 100px; line-height: 1.02; text-shadow: 0 10px 36px rgba(0,0,0,0.55); }
+    .title-m { font-weight: 800; font-size: 52px; line-height: 1.15; text-shadow: 0 6px 24px rgba(0,0,0,0.6); max-width: 860px; }
+    .serif { font-family: 'Playfair Display', serif; font-weight: 700; font-style: italic; letter-spacing: 0; }
+    .sub { font-weight: 600; font-size: 38px; color: rgba(255,255,255,0.92); text-shadow: 0 4px 18px rgba(0,0,0,0.7); max-width: 860px; }
+    .gold-t { color: #FFC83D; }
+    .red-t { color: #FF4D5A; }
+    .rule { width: 360px; height: 6px; border-radius: 3px; background: linear-gradient(90deg, rgba(255,200,61,0), #FFC83D, rgba(255,200,61,0)); }
+    .chips { display: flex; gap: 18px; justify-content: center; flex-wrap: wrap; }
+    .chip { padding: 14px 28px; border-radius: 18px; font-weight: 800; font-size: 40px; letter-spacing: 0.06em; background: rgba(10,14,30,0.55); border: 2px solid rgba(255,200,61,0.8); box-shadow: 0 10px 30px rgba(0,0,0,0.35); }
+    .chip.big { font-size: 58px; padding: 18px 40px; background: #FFC83D; color: #111; }
+    .warn-badge { display: inline-block; font-family: 'Archivo Black', sans-serif; font-size: 72px; padding: 10px 40px; border-radius: 20px; background: #E63946; box-shadow: 0 12px 40px rgba(230,57,70,0.55); }
+    .pounds { display: flex; gap: 14px; font-family: 'Archivo Black', sans-serif; font-size: 120px; color: #FFC83D; text-shadow: 0 8px 30px rgba(0,0,0,0.6); }
+    .map { filter: drop-shadow(0 8px 20px rgba(0,0,0,0.6)); }
+    .loc { display: inline-flex; align-items: center; gap: 18px; padding: 18px 38px; border-radius: 999px; font-weight: 800; font-size: 56px; letter-spacing: 0.08em; background: rgba(10,14,30,0.6); border: 2px solid rgba(255,255,255,0.4); box-shadow: 0 12px 40px rgba(0,0,0,0.4); }
+    .pin { width: 30px; height: 30px; border-radius: 50% 50% 50% 0; background: #E63946; transform: rotate(-45deg); box-shadow: 0 0 0 6px rgba(230,57,70,0.3); }
+    .checks { display: flex; flex-direction: column; gap: 16px; align-items: flex-start; }
+    .check { display: flex; align-items: center; gap: 20px; font-weight: 800; font-size: 54px; text-shadow: 0 6px 22px rgba(0,0,0,0.6); }
+    .tick { width: 56px; height: 56px; border-radius: 50%; background: #2EC27E; position: relative; box-shadow: 0 6px 20px rgba(46,194,126,0.5); }
+    .tick::after { content: ""; position: absolute; left: 19px; top: 9px; width: 14px; height: 28px; border: solid #fff; border-width: 0 7px 7px 0; transform: rotate(45deg); }
+    .card { position: relative; width: 640px; height: 400px; border-radius: 36px; background: linear-gradient(135deg, #1b2a4e 0%, #23408e 45%, #0f1730 100%); box-shadow: 0 30px 80px rgba(0,0,0,0.55), inset 0 0 0 2px rgba(255,255,255,0.18); overflow: hidden; }
+    .card::before { content: ""; position: absolute; inset: 0; background: linear-gradient(120deg, rgba(255,255,255,0.0) 30%, rgba(255,255,255,0.18) 45%, rgba(255,255,255,0.0) 60%); }
+    .card-chip { position: absolute; left: 56px; top: 120px; width: 96px; height: 74px; border-radius: 14px; background: linear-gradient(135deg, #f7d77c, #c99a2e); }
+    .card-wave { position: absolute; right: 60px; top: 110px; width: 90px; height: 100px; }
+    .card-wave span { position: absolute; top: 50%; left: 0; border: 7px solid #fff; border-color: transparent #fff transparent transparent; border-radius: 50%; transform: translateY(-50%); }
+    .card-wave span:nth-child(1) { width: 40px; height: 40px; left: 0; }
+    .card-wave span:nth-child(2) { width: 70px; height: 70px; left: -6px; }
+    .card-wave span:nth-child(3) { width: 100px; height: 100px; left: -12px; }
+    .card-num { position: absolute; left: 56px; bottom: 96px; font-family: 'Space Mono', monospace; font-size: 40px; letter-spacing: 0.08em; }
+    .card-lbl { position: absolute; left: 56px; bottom: 40px; font-weight: 800; font-size: 28px; letter-spacing: 0.2em; color: #FFC83D; }
+    .phone { position: relative; width: 330px; height: 620px; border-radius: 56px; background: #0b0d12; box-shadow: 0 30px 80px rgba(0,0,0,0.6), inset 0 0 0 6px #2a2e38; }
+    .phone-notch { position: absolute; left: 50%; top: 20px; width: 110px; height: 30px; margin-left: -55px; border-radius: 15px; background: #000; }
+    .phone-screen { position: absolute; inset: 14px; border-radius: 44px; background: linear-gradient(180deg, #151a26, #0b0e16); display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 22px; }
+    .pay-ring { width: 150px; height: 150px; border-radius: 50%; border: 10px solid #2EC27E; box-shadow: 0 0 40px rgba(46,194,126,0.6); position: relative; }
+    .pay-ring::after { content: ""; position: absolute; left: 44px; top: 22px; width: 34px; height: 64px; border: solid #2EC27E; border-width: 0 10px 10px 0; transform: rotate(45deg); }
+    .pay-txt { font-weight: 800; font-size: 46px; }
+    .pay-sub { font-weight: 600; font-size: 30px; color: rgba(255,255,255,0.7); }
+    .taps { display: flex; align-items: center; gap: 26px; }
+    .tap { padding: 22px 34px; border-radius: 24px; font-family: 'Archivo Black', sans-serif; font-size: 58px; background: rgba(255,255,255,0.12); border: 3px solid rgba(255,255,255,0.6); box-shadow: 0 12px 34px rgba(0,0,0,0.4); }
+    .arrow { width: 70px; height: 12px; background: #FFC83D; position: relative; border-radius: 6px; }
+    .arrow::after { content: ""; position: absolute; right: -14px; top: -14px; border-left: 26px solid #FFC83D; border-top: 20px solid transparent; border-bottom: 20px solid transparent; }
+
+  </style>
+  <div id="root" data-composition-id="titles" data-width="1080" data-height="1920" data-layout-allow-overlap>
+    <div id="t-hook" class="clip ttl stack center" data-start="0.0" data-duration="2.55" data-track-index="0" style="top: 300px;">
+  <div class="pill red">TIPS LONDON</div>
+  <div class="hook-l1">JANGAN NAIK</div>
+  <div class="hook-l2">TEKSI NI!<span class="xmark"></span></div>
+</div>
+    <div id="t-tip1" class="clip ttl stack center" data-start="4.25" data-duration="1.25" data-track-index="1" style="top: 420px;"><div class="pill gold big">1 TIP PENTING</div></div>
+    <div id="t-cab" class="clip ttl stack center glass" data-start="7.8" data-duration="3.45" data-track-index="0" style="top: 360px;">
+  <div class="kicker">INI DIA</div>
+  <div class="title-xl">BLACK CAB</div>
+  <div class="sub">Teksi ikonik London</div>
+  <div class="chips"><span class="chip" id="c-k1">KLASIK</span><span class="chip" id="c-k2">KEMAS</span><span class="chip" id="c-k3">EKSKLUSIF</span></div>
+</div>
+    <div id="t-warn" class="clip ttl stack center" data-start="11.32" data-duration="2.63" data-track-index="1" style="top: 380px;">
+  <div class="warn-badge">AWAS!</div>
+  <div class="title-l">TAMBANG<br/>SANGAT MAHAL</div>
+  <div class="pounds"><span id="p1">£</span><span id="p2">£</span><span id="p3">£</span></div>
+</div>
+    <div id="t-why" class="clip ttl stack center" data-start="14.04" data-duration="1.56" data-track-index="0" style="top: 420px;"><div class="title-l">KENAPA<br/><span class="gold-t">MAHAL?</span></div></div>
+    <div id="t-streets" class="clip ttl stack center glass" data-start="17.4" data-duration="3.0" data-track-index="1" style="top: 330px;">
+  <svg class="map" viewBox="0 0 600 360" width="600" height="360">
+    <g stroke="#FFC83D" stroke-width="5" fill="none" stroke-linecap="round">
+      <path id="m1" d="M20 300 L180 220 L260 260 L420 120 L580 80" pathLength="1" />
+      <path id="m2" d="M40 60 L160 140 L300 120 L360 220 L560 300" pathLength="1" />
+      <path id="m3" d="M120 340 L200 40" pathLength="1" />
+      <path id="m4" d="M460 20 L380 340" pathLength="1" />
+    </g>
+    <circle id="mpin" cx="300" cy="180" r="14" fill="#E63946" stroke="#fff" stroke-width="4"/>
+  </svg>
+  <div class="title-l">HAFAL <span class="gold-t" id="cnt">±25,000</span><br/>JALAN</div>
+  <div class="sub">dalam radius 6 batu dari Charing Cross</div>
+</div>
+    <div id="t-know" class="clip ttl stack center" data-start="21.1" data-duration="2.1" data-track-index="0" style="top: 430px;">
+  <div class="kicker">UJIAN WAJIB PEMANDU</div>
+  <div class="title-xl serif">The Knowledge</div>
+  <div class="rule"></div>
+</div>
+    <div id="t-loc1" class="clip ttl stack center" data-start="27.0" data-duration="0.55" data-track-index="1" style="top: 470px;"><div class="loc"><span class="pin"></span>BIG BEN</div></div>
+    <div id="t-loc2" class="clip ttl stack center" data-start="27.56" data-duration="1.12" data-track-index="0" style="top: 470px;"><div class="loc"><span class="pin"></span>TOWER BRIDGE</div></div>
+    <div id="t-loc3" class="clip ttl stack center" data-start="28.9" data-duration="0.9" data-track-index="1" style="top: 470px;"><div class="loc"><span class="pin"></span>OXFORD STREET</div></div>
+    <div id="t-tube" class="clip ttl stack center glass" data-start="30.3" data-duration="4.2" data-track-index="0" style="top: 340px;">
+  <div class="kicker">PILIHAN BIJAK</div>
+  <div class="title-l">LONDON<br/><span class="gold-t">UNDERGROUND</span></div>
+  <div class="checks"><div class="check" id="ck1"><span class="tick"></span>Praktikal</div><div class="check" id="ck2"><span class="tick"></span>Lebih jimat</div></div>
+</div>
+    <div id="t-tip2" class="clip ttl stack center" data-start="34.6" data-duration="2.0" data-track-index="1" style="top: 420px;"><div class="pill gold big">TIP #2</div><div class="title-m">Cara bayar naik Tube</div></div>
+    <div id="t-card" class="clip ttl stack center" data-start="36.7" data-duration="3.02" data-track-index="0" style="top: 380px;">
+  <div class="card" id="card">
+    <div class="card-chip"></div>
+    <div class="card-wave"><span></span><span></span><span></span></div>
+    <div class="card-num">•••• •••• •••• 2026</div>
+    <div class="card-lbl">KAD KREDIT / DEBIT</div>
+  </div>
+  <div class="pill gold" id="cl-pill">CONTACTLESS</div>
+</div>
+    <div id="t-pay" class="clip ttl stack center" data-start="39.8" data-duration="2.9" data-track-index="1" style="top: 340px;">
+  <div class="phone" id="phone">
+    <div class="phone-notch"></div>
+    <div class="phone-screen"><div class="pay-ring"></div><div class="pay-txt">Apple Pay</div><div class="pay-sub">Tap untuk bayar</div></div>
+  </div>
+  <div class="title-m">Tak perlu kad fizikal</div>
+</div>
+    <div id="t-tap" class="clip ttl stack center glass" data-start="43.0" data-duration="3.78" data-track-index="0" style="top: 400px;">
+  <div class="kicker">INGAT!</div>
+  <div class="taps"><div class="tap in" id="tap-in">TAP IN</div><div class="arrow"></div><div class="tap out" id="tap-out">TAP OUT</div></div>
+  <div class="sub">Guna kad / telefon yang <b>sama</b></div>
+</div>
+    <div id="t-fare" class="clip ttl stack center" data-start="46.84" data-duration="1.96" data-track-index="1" style="top: 430px;">
+  <div class="warn-badge">LUPA TAP OUT?</div>
+  <div class="title-m">Boleh kena caj tambang maksimum</div>
+</div>
+    <div id="t-nocab" class="clip ttl stack center" data-start="50.95" data-duration="1.55" data-track-index="0" style="top: 420px;"><div class="title-l">JANGAN BAZIR<br/><span class="red-t">DI TEKSI</span></div></div>
+    <div id="t-save" class="clip ttl stack center" data-start="52.52" data-duration="2.13" data-track-index="1" style="top: 440px;">
+  <div class="kicker">SIMPAN UNTUK</div>
+  <div class="chips"><span class="chip big" id="sv1">SHOPPING</span><span class="chip big" id="sv2">MAKAN</span></div>
+</div>
+    <div id="t-jimat" class="clip ttl stack center" data-start="54.72" data-duration="3.43" data-track-index="0" style="top: 400px;">
+  <div class="kicker">INSYAALLAH</div>
+  <div class="title-xl gold-t">TRAVEL<br/>LEBIH JIMAT</div>
+</div>
+    <div id="t-end" class="clip ttl stack center glass" data-start="58.26" data-duration="2.24" data-track-index="1" style="top: 520px;">
+  <div class="title-l serif">Assalamualaikum</div>
+  <div class="rule"></div>
+  <div class="sub">Save video ni untuk trip London anda</div>
+</div>
+  </div>
+  <script>
+    const tl = gsap.timeline({ paused: true });
+    tl.fromTo("#t-hook .hook-l1", {scale: 1.25}, {scale: 1, duration: 0.35, ease: "expo.out"}, 0);
+    tl.fromTo("#t-hook .hook-l2", {scale: 1.35, opacity: 0.0}, {scale: 1, opacity: 1, duration: 0.3, ease: "back.out(2)"}, 0.12);
+    tl.fromTo("#t-hook .xmark", {scale: 0, rotation: -30}, {scale: 1, rotation: 0, duration: 0.3, ease: "back.out(3)"}, 0.55);
+    tl.to("#t-hook", {opacity: 0, y: -30, filter: "blur(8px)", duration: 0.22, ease: "power2.in"}, 2.3099999999999996);
+    tl.fromTo("#t-tip1", {opacity: 0, scale: 0.4}, {opacity: 1, scale: 1, duration: 0.35, ease: "back.out(2.6)"}, 4.25);
+    tl.to("#t-tip1", {opacity: 0, y: -30, filter: "blur(8px)", duration: 0.22, ease: "power2.in"}, 5.26);
+    tl.fromTo("#t-cab", {opacity: 0, scale: 1.8}, {opacity: 1, scale: 1, duration: 0.32, ease: "back.out(2.2)"}, 7.8);
+    tl.fromTo("#c-k1", {opacity: 0, scale: 0.4}, {opacity: 1, scale: 1, duration: 0.35, ease: "back.out(2.6)"}, 9.16);
+    tl.fromTo("#c-k2", {opacity: 0, scale: 0.4}, {opacity: 1, scale: 1, duration: 0.35, ease: "back.out(2.6)"}, 10.0);
+    tl.fromTo("#c-k3", {opacity: 0, scale: 0.4}, {opacity: 1, scale: 1, duration: 0.35, ease: "back.out(2.6)"}, 10.58);
+    tl.to("#t-cab", {y: -12, duration: 0.8, ease: "sine.inOut", yoyo: true, repeat: 1}, 8.55);
+    tl.to("#t-cab", {opacity: 0, y: -30, filter: "blur(8px)", duration: 0.22, ease: "power2.in"}, 11.01);
+    tl.fromTo("#t-warn .warn-badge", {opacity: 0, scale: 1.8}, {opacity: 1, scale: 1, duration: 0.32, ease: "back.out(2.2)"}, 11.32);
+    tl.fromTo("#t-warn .title-l", {opacity: 0, y: 60, scale: 0.92, filter: "blur(10px)"}, {opacity: 1, y: 0, scale: 1, filter: "blur(0px)", duration: 0.5, ease: "expo.out"}, 11.5);
+    tl.fromTo("#p1", {opacity: 0, scale: 0.4}, {opacity: 1, scale: 1, duration: 0.35, ease: "back.out(2.6)"}, 12.46);
+    tl.fromTo("#p2", {opacity: 0, scale: 0.4}, {opacity: 1, scale: 1, duration: 0.35, ease: "back.out(2.6)"}, 12.7);
+    tl.fromTo("#p3", {opacity: 0, scale: 0.4}, {opacity: 1, scale: 1, duration: 0.35, ease: "back.out(2.6)"}, 12.94);
+    tl.fromTo("#t-warn .warn-badge", {rotation: -4}, {rotation: 4, duration: 0.12, yoyo: true, repeat: 5, ease: "sine.inOut"}, 11.65);
+    tl.to("#t-warn", {opacity: 0, y: -30, filter: "blur(8px)", duration: 0.22, ease: "power2.in"}, 13.709999999999999);
+    tl.fromTo("#t-why", {opacity: 0, scale: 1.8}, {opacity: 1, scale: 1, duration: 0.32, ease: "back.out(2.2)"}, 14.04);
+    tl.to("#t-why", {opacity: 0, y: -30, filter: "blur(8px)", duration: 0.22, ease: "power2.in"}, 15.36);
+    tl.fromTo("#t-streets", {opacity: 0, y: 60, scale: 0.92, filter: "blur(10px)"}, {opacity: 1, y: 0, scale: 1, filter: "blur(0px)", duration: 0.5, ease: "expo.out"}, 17.4);
+    tl.fromTo("#m1", {strokeDasharray: 1, strokeDashoffset: 1}, {strokeDashoffset: 0, duration: 0.9, ease: "power2.inOut"}, 17.5);
+    tl.fromTo("#m2", {strokeDasharray: 1, strokeDashoffset: 1}, {strokeDashoffset: 0, duration: 0.9, ease: "power2.inOut"}, 17.75);
+    tl.fromTo("#m3", {strokeDasharray: 1, strokeDashoffset: 1}, {strokeDashoffset: 0, duration: 0.9, ease: "power2.inOut"}, 18.0);
+    tl.fromTo("#m4", {strokeDasharray: 1, strokeDashoffset: 1}, {strokeDashoffset: 0, duration: 0.9, ease: "power2.inOut"}, 18.25);
+    tl.fromTo("#mpin", {scale: 0, transformOrigin: "50% 50%"}, {scale: 1, duration: 0.35, ease: "back.out(3)"}, 18.6);
+    tl.to("#t-streets", {y: -10, duration: 0.8, ease: "sine.inOut", yoyo: true, repeat: 1}, 18.15);
+    tl.to("#t-streets", {opacity: 0, y: -30, filter: "blur(8px)", duration: 0.22, ease: "power2.in"}, 20.16);
+    tl.fromTo("#t-know", {opacity: 0, y: 60, scale: 0.92, filter: "blur(10px)"}, {opacity: 1, y: 0, scale: 1, filter: "blur(0px)", duration: 0.7, ease: "expo.out"}, 21.1);
+    tl.fromTo("#t-know .rule", {scaleX: 0}, {scaleX: 1, duration: 0.6, ease: "expo.out"}, 21.4);
+    tl.to("#t-know", {opacity: 0, y: -30, filter: "blur(8px)", duration: 0.22, ease: "power2.in"}, 22.96);
+    tl.fromTo("#t-loc1", {opacity: 0, scale: 0.4}, {opacity: 1, scale: 1, duration: 0.35, ease: "back.out(2.6)"}, 27.0);
+    tl.fromTo("#t-loc2", {opacity: 0, scale: 0.4}, {opacity: 1, scale: 1, duration: 0.35, ease: "back.out(2.6)"}, 27.56);
+    tl.fromTo("#t-loc3", {opacity: 0, scale: 0.4}, {opacity: 1, scale: 1, duration: 0.35, ease: "back.out(2.6)"}, 28.9);
+    tl.fromTo("#t-tube", {opacity: 0, scale: 1.8}, {opacity: 1, scale: 1, duration: 0.32, ease: "back.out(2.2)"}, 30.3);
+    tl.fromTo("#ck1", {opacity: 0, x: -120}, {opacity: 1, x: 0, duration: 0.45, ease: "expo.out"}, 32.54);
+    tl.fromTo("#ck2", {opacity: 0, x: -120}, {opacity: 1, x: 0, duration: 0.45, ease: "expo.out"}, 33.82);
+    tl.to("#t-tube", {y: -12, duration: 0.8, ease: "sine.inOut", yoyo: true, repeat: 2}, 31.05);
+    tl.to("#t-tube", {opacity: 0, y: -30, filter: "blur(8px)", duration: 0.22, ease: "power2.in"}, 34.26);
+    tl.fromTo("#t-tip2", {opacity: 0, scale: 0.4}, {opacity: 1, scale: 1, duration: 0.35, ease: "back.out(2.6)"}, 34.6);
+    tl.to("#t-tip2", {opacity: 0, y: -30, filter: "blur(8px)", duration: 0.22, ease: "power2.in"}, 36.36);
+    tl.fromTo("#card", {opacity: 0, x: 140, rotation: 8}, {opacity: 1, x: 0, rotation: -6, duration: 0.55, ease: "expo.out"}, 36.7);
+    tl.fromTo("#card .card-wave span", {opacity: 0.15, scale: 0.6}, {opacity: 1, scale: 1, duration: 0.25, stagger: 0.12, ease: "power2.out"}, 38.46);
+    tl.fromTo("#cl-pill", {opacity: 0, scale: 0.4}, {opacity: 1, scale: 1, duration: 0.35, ease: "back.out(2.6)"}, 38.46);
+    tl.to("#card", {y: -12, duration: 0.8, ease: "sine.inOut", yoyo: true, repeat: 1}, 37.45);
+    tl.to("#t-card", {opacity: 0, y: -30, filter: "blur(8px)", duration: 0.22, ease: "power2.in"}, 39.48);
+    tl.fromTo("#t-pay", {opacity: 0, y: 60, scale: 0.92, filter: "blur(10px)"}, {opacity: 1, y: 0, scale: 1, filter: "blur(0px)", duration: 0.5, ease: "expo.out"}, 39.8);
+    tl.fromTo("#t-pay .pay-ring", {scale: 0.5, opacity: 0}, {scale: 1, opacity: 1, duration: 0.4, ease: "back.out(2)"}, 41.56);
+    tl.fromTo("#t-pay .pay-txt", {opacity: 0, y: 20}, {opacity: 1, y: 0, duration: 0.3, ease: "expo.out"}, 41.6);
+    tl.to("#phone", {y: -12, duration: 0.8, ease: "sine.inOut", yoyo: true, repeat: 1}, 40.55);
+    tl.to("#t-pay", {opacity: 0, y: -30, filter: "blur(8px)", duration: 0.22, ease: "power2.in"}, 42.46);
+    tl.fromTo("#t-tap", {opacity: 0, y: 60, scale: 0.92, filter: "blur(10px)"}, {opacity: 1, y: 0, scale: 1, filter: "blur(0px)", duration: 0.5, ease: "expo.out"}, 43.0);
+    tl.fromTo("#tap-in", {scale: 1}, {scale: 1.18, duration: 0.12, yoyo: true, repeat: 1, ease: "power2.out"}, 45.76);
+    tl.fromTo("#tap-in", {backgroundColor: "rgba(255,255,255,0.12)"}, {backgroundColor: "#2EC27E", duration: 0.15}, 45.76);
+    tl.fromTo("#tap-out", {scale: 1}, {scale: 1.18, duration: 0.12, yoyo: true, repeat: 1, ease: "power2.out"}, 46.32);
+    tl.fromTo("#tap-out", {backgroundColor: "rgba(255,255,255,0.12)"}, {backgroundColor: "#2EC27E", duration: 0.15}, 46.32);
+    tl.to("#t-tap", {opacity: 0, y: -30, filter: "blur(8px)", duration: 0.22, ease: "power2.in"}, 46.54);
+    tl.fromTo("#t-fare .warn-badge", {opacity: 0, scale: 1.8}, {opacity: 1, scale: 1, duration: 0.32, ease: "back.out(2.2)"}, 46.84);
+    tl.fromTo("#t-fare .title-m", {opacity: 0, y: 60, scale: 0.92, filter: "blur(10px)"}, {opacity: 1, y: 0, scale: 1, filter: "blur(0px)", duration: 0.5, ease: "expo.out"}, 47.0);
+    tl.to("#t-fare", {opacity: 0, y: -30, filter: "blur(8px)", duration: 0.22, ease: "power2.in"}, 48.559999999999995);
+    tl.fromTo("#t-nocab", {opacity: 0, scale: 1.8}, {opacity: 1, scale: 1, duration: 0.32, ease: "back.out(2.2)"}, 50.95);
+    tl.to("#t-nocab", {opacity: 0, y: -30, filter: "blur(8px)", duration: 0.22, ease: "power2.in"}, 52.26);
+    tl.fromTo("#t-save .kicker", {opacity: 0, y: 60, scale: 0.92, filter: "blur(10px)"}, {opacity: 1, y: 0, scale: 1, filter: "blur(0px)", duration: 0.5, ease: "expo.out"}, 52.52);
+    tl.fromTo("#sv1", {opacity: 0, scale: 0.4}, {opacity: 1, scale: 1, duration: 0.35, ease: "back.out(2.6)"}, 52.6);
+    tl.fromTo("#sv2", {opacity: 0, scale: 0.4}, {opacity: 1, scale: 1, duration: 0.35, ease: "back.out(2.6)"}, 53.4);
+    tl.to("#t-save", {opacity: 0, y: -30, filter: "blur(8px)", duration: 0.22, ease: "power2.in"}, 54.41);
+    tl.fromTo("#t-jimat", {opacity: 0, y: 60, scale: 0.92, filter: "blur(10px)"}, {opacity: 1, y: 0, scale: 1, filter: "blur(0px)", duration: 0.7, ease: "expo.out"}, 54.72);
+    tl.to("#t-jimat", {y: -14, duration: 0.8, ease: "sine.inOut", yoyo: true, repeat: 1}, 55.47);
+    tl.to("#t-jimat", {opacity: 0, y: -30, filter: "blur(8px)", duration: 0.22, ease: "power2.in"}, 57.91);
+    tl.fromTo("#t-end", {opacity: 0, y: 60, scale: 0.92, filter: "blur(10px)"}, {opacity: 1, y: 0, scale: 1, filter: "blur(0px)", duration: 0.7, ease: "expo.out"}, 58.26);
+    tl.fromTo("#t-end .rule", {scaleX: 0}, {scaleX: 1, duration: 0.6, ease: "expo.out"}, 58.6);
+    window.__timelines["titles"] = tl;
+  </script>
+</template>

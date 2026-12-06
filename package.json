@@ -1,0 +1,23 @@
+{
+  "name": "london-",
+  "version": "1.0.0",
+  "description": "",
+  "main": "index.js",
+  "scripts": {
+    "test": "echo \"Error: no test specified\" && exit 1"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/nazarul1989-cell/london-.git"
+  },
+  "keywords": [],
+  "author": "",
+  "license": "ISC",
+  "bugs": {
+    "url": "https://github.com/nazarul1989-cell/london-/issues"
+  },
+  "homepage": "https://github.com/nazarul1989-cell/london-#readme",
+  "dependencies": {
+    "hyperframes": "^0.10.15"
+  }
+}

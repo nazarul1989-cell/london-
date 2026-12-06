@@ -1,0 +1,290 @@
+{
+ "v-s01": {
+  "exposure": 0,
+  "contrast": 0,
+  "blacks": 0,
+  "whites": 0,
+  "temperature": 0,
+  "tint": 0
+ },
+ "v-s02": {
+  "exposure": 0,
+  "contrast": 0,
+  "blacks": 0,
+  "whites": 0,
+  "temperature": 0,
+  "tint": 0
+ },
+ "v-s03": {
+  "exposure": 0,
+  "contrast": 0,
+  "blacks": 0,
+  "whites": 0,
+  "temperature": -0.02,
+  "tint": 0
+ },
+ "v-s04": {
+  "exposure": 0,
+  "contrast": 0,
+  "blacks": 0,
+  "whites": 0,
+  "temperature": 0,
+  "tint": 0
+ },
+ "v-s05": {
+  "exposure": 0,
+  "contrast": 0,
+  "blacks": 0,
+  "whites": 0,
+  "temperature": -0.027,
+  "tint": 0
+ },
+ "v-s06": {
+  "exposure": 0,
+  "contrast": 0,
+  "blacks": 0,
+  "whites": 0,
+  "temperature": 0,
+  "tint": 0
+ },
+ "v-s07": {
+  "exposure": 0,
+  "contrast": 0,
+  "blacks": 0,
+  "whites": 0,
+  "temperature": -0.038,
+  "tint": -0.02
+ },
+ "v-s08": {
+  "exposure": 0,
+  "contrast": 0.008,
+  "blacks": 0,
+  "whites": 0,
+  "temperature": 0.046,
+  "tint": 0
+ },
+ "v-s09": {
+  "exposure": 0,
+  "contrast": 0,
+  "blacks": 0,
+  "whites": 0,
+  "temperature": 0,
+  "tint": 0
+ },
+ "v-s10": {
+  "exposure": 0,
+  "contrast": 0,
+  "blacks": 0,
+  "whites": 0,
+  "temperature": 0,
+  "tint": 0
+ },
+ "v-s11": {
+  "exposure": 0,
+  "contrast": 0,
+  "blacks": 0,
+  "whites": 0,
+  "temperature": 0,
+  "tint": 0
+ },
+ "v-s12": {
+  "exposure": 0,
+  "contrast": 0,
+  "blacks": 0,
+  "whites": 0,
+  "temperature": 0,
+  "tint": 0
+ },
+ "v-s13": {
+  "exposure": 0,
+  "contrast": 0,
+  "blacks": 0,
+  "whites": 0,
+  "temperature": 0,
+  "tint": 0
+ },
+ "v-s14": {
+  "exposure": 0,
+  "contrast": 0,
+  "blacks": 0,
+  "whites": 0,
+  "temperature": 0,
+  "tint": 0
+ },
+ "v-s15": {
+  "exposure": 0,
+  "contrast": 0,
+  "blacks": 0,
+  "whites": 0,
+  "temperature": 0.02,
+  "tint": 0
+ },
+ "v-s16": {
+  "exposure": 0,
+  "contrast": 0,
+  "blacks": 0,
+  "whites": 0,
+  "temperature": -0.025,
+  "tint": 0
+ },
+ "v-s17": {
+  "exposure": 0,
+  "contrast": 0,
+  "blacks": 0,
+  "whites": 0,
+  "temperature": 0,
+  "tint": 0
+ },
+ "v-s18": {
+  "exposure": 0,
+  "contrast": 0,
+  "blacks": 0,
+  "whites": 0,
+  "temperature": 0,
+  "tint": 0
+ },
+ "v-s19": {
+  "exposure": 0,
+  "contrast": 0,
+  "blacks": 0,
+  "whites": 0,
+  "temperature": 0,
+  "tint": 0
+ },
+ "v-s20": {
+  "exposure": 0,
+  "contrast": 0,
+  "blacks": 0,
+  "whites": 0,
+  "temperature": 0,
+  "tint": 0
+ },
+ "v-s21": {
+  "exposure": 0,
+  "contrast": 0,
+  "blacks": 0,
+  "whites": 0,
+  "temperature": -0.033,
+  "tint": 0
+ },
+ "v-s22": {
+  "exposure": 0,
+  "contrast": 0,
+  "blacks": 0,
+  "whites": 0,
+  "temperature": 0,
+  "tint": 0
+ },
+ "v-s23": {
+  "exposure": 0,
+  "contrast": 0,
+  "blacks": 0,
+  "whites": 0,
+  "temperature": 0,
+  "tint": 0
+ },
+ "v-s24": {
+  "exposure": 0,
+  "contrast": 0,
+  "blacks": 0,
+  "whites": 0,
+  "temperature": 0,
+  "tint": 0
+ },
+ "v-s25": {
+  "exposure": 0,
+  "contrast": 0,
+  "blacks": 0,
+  "whites": 0,
+  "temperature": -0.037,
+  "tint": 0
+ },
+ "v-s26": {
+  "exposure": 0,
+  "contrast": 0,
+  "blacks": 0,
+  "whites": 0,
+  "temperature": -0.035,
+  "tint": 0
+ },
+ "v-s27": {
+  "exposure": 0,
+  "contrast": 0,
+  "blacks": 0,
+  "whites": 0,
+  "temperature": 0,
+  "tint": 0
+ },
+ "v-s27b": {
+  "exposure": 0,
+  "contrast": 0,
+  "blacks": 0,
+  "whites": 0,
+  "temperature": 0,
+  "tint": 0
+ },
+ "v-s28": {
+  "exposure": 0,
+  "contrast": 0,
+  "blacks": 0,
+  "whites": 0,
+  "temperature": 0,
+  "tint": 0
+ },
+ "v-s29": {
+  "exposure": 0.152,
+  "contrast": 0.033,
+  "blacks": 0,
+  "whites": 0,
+  "temperature": 0,
+  "tint": 0
+ },
+ "v-s30": {
+  "exposure": 0,
+  "contrast": 0,
+  "blacks": 0,
+  "whites": 0,
+  "temperature": -0.027,
+  "tint": 0
+ },
+ "v-s31": {
+  "exposure": 0,
+  "contrast": 0,
+  "blacks": 0,
+  "whites": 0,
+  "temperature": 0,
+  "tint": 0
+ },
+ "v-s32": {
+  "exposure": 0,
+  "contrast": 0,
+  "blacks": 0,
+  "whites": 0,
+  "temperature": 0,
+  "tint": 0
+ },
+ "v-s33": {
+  "exposure": 0,
+  "contrast": 0,
+  "blacks": 0,
+  "whites": 0,
+  "temperature": 0,
+  "tint": 0
+ },
+ "v-s34": {
+  "exposure": 0,
+  "contrast": 0,
+  "blacks": 0,
+  "whites": 0,
+  "temperature": 0,
+  "tint": 0
+ },
+ "v-s35": {
+  "exposure": 0,
+  "contrast": 0.016,
+  "blacks": 0,
+  "whites": 0,
+  "temperature": 0.02,
+  "tint": 0
+ }
+}
